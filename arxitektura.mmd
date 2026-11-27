@@ -1,0 +1,16 @@
+flowchart TD
+    A["Foydalanuvchi: brauzerda HTML tugmani bosadi"] -->|HTTPS so'rov| C
+    B["Foydalanuvchi: Telegramda tugma bosadi yoki yozadi"] --> T["Telegram serveri"]
+    T -->|"webhook: POST /telegram"| C
+    C["Flask server (app.py) PythonAnywhere'da"] --> D{"So'rov turi?"}
+    D -->|"mavzu: print, list ..."| E["data.py: tayyor ma'lumot"]
+    D -->|erkin savol| F["ai.py"]
+    F -->|API so'rov| G["Google Gemini API"]
+    G -->|javob matni| F
+    E --> H[("SQLite: bot.db ko'rishlar soni")]
+    E --> I{"Javob kimga?"}
+    F --> I
+    I -->|brauzerga| J["HTML (templates) + CSS (static)"]
+    I -->|Telegramga| K["sendMessage"]
+    J --> L["Brauzerda sahifa ko'rinadi"]
+    K --> M["Telegramda xabar ko'rinadi"]

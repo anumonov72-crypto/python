@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="/savol" method="post" class="input-group mb-4">
+  <input name="savol" class="form-control" maxlength="500" required
+         placeholder="Masalan: print yoki 'for sikli nima?'">
+  <button class="btn btn-primary">So'rash</button>
+</form>
+
+{% for turi, guruh in mavzular.items() | groupby("1.turi") %}
+  <h2 class="h5">{{ turi }}</h2>
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    {% for kalit, m in guruh %}
+      <a class="btn btn-outline-primary mavzu-tugma"
+         href="{{ url_for('mavzu_sahifa', kalit=kalit) }}">{{ m.nomi }}</a>
+    {% endfor %}
+  </div>
+{% endfor %}
+
+{% if mashhurlar %}
+  <h2 class="h5">Eng ko'p ko'rilgan</h2>
+  <ul>
+    {% for kalit, soni in mashhurlar %}<li>{{ kalit }}: {{ soni }} marta</li>{% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

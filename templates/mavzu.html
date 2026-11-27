@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ m.nomi }} <span class="badge text-bg-secondary">{{ m.turi }}</span></h2>
+<p>{{ m.tavsif }}</p>
+<h3 class="h6">Misol</h3>
+<pre class="kod">{{ m.misol }}</pre>
+<h3 class="h6">Natija</h3>
+<pre class="kod">{{ m.natija }}</pre>
+<a href="/" class="btn btn-primary">Orqaga</a>
+{% endblock %}

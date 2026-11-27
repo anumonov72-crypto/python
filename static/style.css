@@ -1,0 +1,6 @@
+body { background: #f4f7fb; }
+main { max-width: 720px; }
+.sarlavha { color: #1f4e79; text-decoration: none; }
+.mavzu-tugma { min-width: 100px; font-family: monospace; }
+.kod { background: #1e1e2e; color: #e6e6f0; padding: 1rem; border-radius: 8px; }
+.javob { white-space: pre-wrap; background: #fff; padding: 1rem; border-radius: 8px; }
